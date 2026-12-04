@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="Explore métodos numéricos para encontrar raízes de funções com gráficos interativos e exemplos em Python.">
+  <title>RaizLab — métodos numéricos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="code.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RaizLab — início">
+      <span class="brand-mark" aria-hidden="true">r.</span>
+      <span>raiz<span class="brand-light">lab</span></span>
+    </a>
+    <div class="topbar-note"><span class="live-dot"></span> Laboratório de cálculo numérico</div>
+    <a class="topbar-link" href="#metodos">Explorar métodos <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>01</span> MATEMÁTICA COMPUTACIONAL</p>
+        <h1>Onde a função<br>encontra o <em>zero.</em></h1>
+        <p class="hero-description">Uma exploração interativa de três métodos numéricos para encontrar raízes — com gráficos e modelos em Python.</p>
+      </div>
+      <div class="hero-stamp" aria-label="Três métodos, cinco funções">
+        <span class="stamp-top">ENCONTRE</span>
+        <span class="stamp-main">f(x) = 0</span>
+        <span class="stamp-bottom">3 MÉTODOS · 5 FUNÇÕES</span>
+      </div>
+      <div class="hero-equation equation-one" aria-hidden="true">lim f(x) → 0</div>
+      <div class="hero-equation equation-two" aria-hidden="true">xₙ₊₁ = xₙ − f(xₙ)</div>
+    </section>
+
+    <section class="workspace" aria-label="Laboratório interativo">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span>02</span> EXPERIMENTE</p>
+          <h2>Monte seu experimento</h2>
+        </div>
+        <p class="section-aside">Escolha uma função e um método.<br>O próximo passo é encontrar a raiz.</p>
+      </div>
+
+      <div class="lab-grid">
+        <section class="control-panel panel" aria-labelledby="controls-title">
+          <div class="panel-heading">
+            <span class="step-number">A</span>
+            <div>
+              <h3 id="controls-title">Configuração</h3>
+              <p>Defina as condições iniciais</p>
+            </div>
+          </div>
+
+          <label class="field-label" for="function-select">Função matemática</label>
+          <div class="select-wrap">
+            <select id="function-select" aria-label="Selecionar função matemática">
+              <option value="parabola">f(x) = x² + 20x − 300</option>
+              <option value="temperature">T(t) = 20 + 75 × 10⁻⁰·¹ᵗ − 0,5t − 40</option>
+              <option value="quantity">Q(t) = 50 × 10⁻⁰·²ᵗ + 0,8t − 20</option>
+              <option value="dampedCosine">f(t) = 10 × 10⁻⁰·²ᵗ cos(t) − 2</option>
+              <option value="growth">f(t) = t × 10ᵗ − 10</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </div>
+          <p class="function-description" id="function-description"></p>
+
+          <div class="field-label method-label">Método numérico</div>
+          <div class="method-options" role="radiogroup" aria-label="Método numérico">
+            <label class="method-option">
+              <input type="radio" name="method" value="bisection" checked>
+              <span class="method-check"></span><span class="method-name">Bisseção</span><span class="method-tag">SEGURO</span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="method" value="falsePosition">
+              <span class="method-check"></span><span class="method-name">Falsa posição</span><span class="method-tag">HÍBRIDO</span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="method" value="secant">
+              <span class="method-check"></span><span class="method-name">Secante</span><span class="method-tag">RÁPIDO</span>
+            </label>
+          </div>
+
+          <div class="inputs-row">
+            <label class="input-group">
+              <span id="x0-label">Limite a</span>
+              <span class="number-input"><input id="x0-input" type="number" step="any" value="0" aria-label="Primeiro valor inicial"><span id="x0-symbol">x₀</span></span>
+            </label>
+            <span class="interval-divider" aria-hidden="true">→</span>
+            <label class="input-group">
+              <span id="x1-label">Limite b</span>
+              <span class="number-input"><input id="x1-input" type="number" step="any" value="20" aria-label="Segundo valor inicial"><span id="x1-symbol">x₁</span></span>
+            </label>
+          </div>
+          <p class="input-hint" id="input-hint">A raiz está cercada por dois valores com sinais opostos.</p>
+
+          <div class="controls-bottom">
+            <button class="run-button" id="run-button" type="button"><span>Encontrar raiz</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <button class="random-button" id="random-button" type="button" aria-label="Sortear uma função">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+              Sortear função
+            </button>
+          </div>
+        </section>
+
+        <section class="plot-panel panel" aria-labelledby="plot-title">
+          <div class="plot-header">
+            <div class="panel-heading">
+              <span class="step-number">B</span>
+              <div><h3 id="plot-title">Visualização</h3><p id="plot-subtitle">A curva e sua raiz</p></div>
+            </div>
+            <span class="plot-badge"><span></span> GRÁFICO AO VIVO</span>
+          </div>
+          <div class="chart-wrap">
+            <svg id="function-chart" role="img" aria-label="Gráfico da função selecionada" viewBox="0 0 680 340" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-line"></i> <span id="curve-label">f(x)</span></span>
+            <span><i class="legend-root"></i> raiz encontrada</span>
+            <span class="legend-note" id="axis-note">Eixo horizontal: f(x) = 0</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="result-panel panel" id="result-panel" aria-live="polite" aria-labelledby="result-title">
+        <div class="result-intro">
+          <span class="step-number">C</span>
+          <div><h3 id="result-title">Resultado</h3><p id="result-method">Execute o método para calcular</p></div>
+        </div>
+        <div class="result-value"><span id="root-value">—</span><small>raiz aproximada</small></div>
+        <div class="result-stat">        <span class="stat-label" id="function-value-label">f(raiz)</span><strong id="function-value">—</strong><small>resíduo</small></div>
+        <div class="result-stat"><span class="stat-label">Iterações</span><strong id="iteration-value">—</strong><small>até convergir</small></div>
+        <div class="result-status" id="result-status"><span class="status-icon">◎</span><span>Pronto para calcular</span></div>
+      </section>
+
+      <div class="detail-grid">
+        <section class="steps-panel panel" aria-labelledby="steps-title">
+          <div class="detail-heading">
+            <div class="panel-heading"><span class="step-number">D</span><div><h3 id="steps-title">Passo a passo</h3><p>As primeiras iterações do cálculo</p></div></div>
+            <span class="table-caption">HISTÓRICO</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>n</th><th><span id="iteration-variable">x</span><sub>n</sub></th><th><span id="function-iteration">f(x</span><sub>n</sub>)</th><th>Erro estimado</th></tr></thead>
+              <tbody id="steps-body"><tr class="empty-row"><td colspan="4">Execute um método para ver as iterações.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="code-panel panel" aria-labelledby="code-title">
+          <div class="detail-heading">
+            <div class="panel-heading"><span class="step-number">E</span><div><h3 id="code-title">Modelo em Python</h3><p id="code-subtitle">Bisseção · implementação</p></div></div>
+            <span class="python-badge">PY</span>
+          </div>
+          <pre class="code-block"><code id="python-code"></code></pre>
+          <p class="code-footnote"><span class="code-dot"></span> Modelo didático · tolerância de 10⁻⁸</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="methods-section" id="metodos">
+      <div class="section-heading methods-heading">
+        <div><p class="eyebrow"><span>03</span> TRÊS CAMINHOS</p><h2>Como chegamos ao zero?</h2></div>
+        <p class="section-aside">Cada método aproxima a raiz<br>de um jeito diferente.</p>
+      </div>
+      <div class="method-cards">
+        <article class="method-card">
+          <span class="card-index">01 / INTERVALO</span>
+          <h3>Bisseção</h3>
+          <p>Divide um intervalo ao meio repetidamente. É simples e confiável quando os extremos têm sinais opostos.</p>
+          <div class="method-formula">x<sub>m</sub> = <span>(a + b)</span> / 2</div>
+        </article>
+        <article class="method-card">
+          <span class="card-index">02 / INTERPOLAÇÃO</span>
+          <h3>Falsa posição</h3>
+          <p>Traça uma reta entre os extremos e usa onde ela cruza o eixo para reduzir o intervalo.</p>
+          <div class="method-formula">x<sub>r</sub> = b − <span class="fraction"><span>f(b)(b − a)</span><span>f(b) − f(a)</span></span></div>
+        </article>
+        <article class="method-card">
+          <span class="card-index">03 / APROXIMAÇÃO</span>
+          <h3>Secante</h3>
+          <p>Usa duas estimativas iniciais para projetar a próxima aproximação, sem precisar de derivadas.</p>
+          <div class="method-formula">x<sub>n+1</sub> = x<sub>n</sub> − <span class="fraction"><span>f(x<sub>n</sub>)(x<sub>n</sub> − x<sub>n−1</sub>)</span><span>f(x<sub>n</sub>) − f(x<sub>n−1</sub>)</span></span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">r.</span><span>raiz<span class="brand-light">lab</span></span></a><span>Aprender matemática, uma aproximação de cada vez.</span><span class="footer-year">PROJETO ESCOLAR · CÁLCULO NUMÉRICO</span></footer>
+</body>
+</html>
